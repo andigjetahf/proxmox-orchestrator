@@ -1,0 +1,26 @@
+# ==============================================================================
+# CT 131: Dedicated Proxmox VE Orchestrator (192.168.200.20)
+# Isolated from untrusted student Docker labs on CT 119.
+# Only CT 118 (core-backend: 192.168.200.13) should reach port 5050.
+# ==============================================================================
+
+services:
+  proxmox-orchestrator:
+    build: .
+    container_name: ctf_proxmox_orchestrator
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "5050:5050"
+    env_file: .env
+    # Uncomment if mounting a Proxmox CA certificate for strict TLS validation:
+    # volumes:
+    #   - ./certs/pve-ca.pem:/app/certs/pve-ca.pem:ro
+    mem_limit: 512m
+    pids_limit: 128

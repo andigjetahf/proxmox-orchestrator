@@ -1,0 +1,23 @@
+{
+  "name": "ctf-proxmox-orchestrator",
+  "version": "1.0.0",
+  "description": "CT 131: Dedicated Proxmox VE Orchestrator (LXC/VM cloning, HA, IP discovery, Guest Agent)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.5"
+  }
+}
